@@ -1,0 +1,104 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold-primary: #C9A84C; /* Premium Champagne Gold */
+    --gold-soft: #EBD48D;    
+    --obsidian: #0A0A0A;     /* Natural Deep Studio Black */
+    --surface-1: #111111;
+    --surface-2: #161616;
+    --surface-glass: rgba(15, 15, 15, 0.6);
+    --border-glass: rgba(201, 168, 76, 0.15);
+    --text-primary: #f5f5f7;
+    --text-secondary: #9c9c9c;
+    --accent-teal: #00ffcc;
+    --accent-rose: #ff0055;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border-glass);
+    box-sizing: border-box;
+  }
+  body {
+    background-color: var(--obsidian);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px); /* Significantly reduced for 60fps performance */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  will-change: transform;
+}
+
+.compass-center {
+  transform-origin: center center;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+  will-change: transform;
+}
+
+/* Optimized subtle pulsing, removed extreme blur swapping for buttery framerates */
+@keyframes pulse-blur {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.05); }
+}
+
+.animate-pulse-blur {
+  animation: pulse-blur 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ANTI-GRAVITY FLOAT - optimized */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-5px) rotate(0.5deg); }
+  66% { transform: translateY(2px) rotate(-0.5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-anti-gravity {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hover-glow {
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease;
+  will-change: transform;
+}
+
+.hover-glow:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 40px rgba(201, 168, 76, 0.08); /* Natural, soft shadow */
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #EBD48D, #C9A84C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-border {
+  -webkit-text-stroke: 1px var(--gold-primary);
+  color: transparent;
+}
